@@ -1,0 +1,10 @@
+{
+  "slug": "astro-landing",
+  "name": "Astro Landing",
+  "description": "Single-page Astro landing — hero, features, contact, footer.",
+  "framework": "astro",
+  "tags": ["astro", "landing", "marketing"],
+  "features": ["hero", "features", "contact-form", "pinpoints", "static"],
+  "previewUrl": "https://placeholder.caddi.build/templates/astro-landing.png",
+  "githubRepo": "caddi-build/astro-landing"
+}

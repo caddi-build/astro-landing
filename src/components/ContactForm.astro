@@ -1,0 +1,54 @@
+---
+// Submits to a Caddi form endpoint. The slug comes from PUBLIC_CADDI_FORM_SLUG
+// (Caddi fills it at scaffold time — see .env.example). Honeypot field +
+// progressive-enhancement JS island for inline submit state.
+
+const slug = import.meta.env.PUBLIC_CADDI_FORM_SLUG ?? 'contact';
+const action = `https://caddi.build/api/f/${slug}`;
+---
+
+<form class="contact-form" method="POST" action={action} novalidate data-caddi-form>
+  <input type="text" name="name" placeholder="Your name" required autocomplete="name" />
+  <input type="email" name="email" placeholder="Email" required autocomplete="email" />
+  <textarea name="message" placeholder="What can we help with?" rows="5" required></textarea>
+  {/* Honeypot: real users never fill this. */}
+  <input
+    type="text"
+    name="__caddi_honeypot"
+    tabindex="-1"
+    autocomplete="off"
+    style="display:none"
+  />
+  <button type="submit">Send</button>
+  <p class="contact-form__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  // Progressive enhancement — falls back to normal form POST when JS is off.
+  document.querySelectorAll<HTMLFormElement>('form[data-caddi-form]').forEach((form) => {
+    const status = form.querySelector<HTMLParagraphElement>('.contact-form__status');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button) button.disabled = true;
+      if (status) status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        if (status) status.textContent = "Thanks — we'll be in touch shortly.";
+        form.reset();
+      } catch (err) {
+        if (status) {
+          status.textContent =
+            err instanceof Error ? `Couldn't send: ${err.message}` : 'Network error';
+        }
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>

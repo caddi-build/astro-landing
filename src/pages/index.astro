@@ -1,0 +1,47 @@
+---
+// The starter homepage. Edit freely — your AI agent will keep it
+// shipping via `caddi deploy` no matter what shape this turns into.
+
+import ContactForm from '../components/ContactForm.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Built with Caddi</p>
+      <h1>Acme — your one-line tagline goes here</h1>
+      <p class="lede">
+        Tell visitors what you do in plain English. Replace this paragraph with the most specific
+        possible promise — what they get, by when, for what price.
+      </p>
+      <a href="#contact" class="cta">Get in touch →</a>
+    </section>
+
+    <section id="features" class="features">
+      <h2>What we do</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Fast</h3>
+          <p>Astro ships zero JS by default. Pages load in a blink.</p>
+        </article>
+        <article class="feature">
+          <h3>Editable</h3>
+          <p>Plain HTML and Markdown. Anyone on the team can update copy.</p>
+        </article>
+        <article class="feature">
+          <h3>Observed</h3>
+          <p>Pinpoints widget catches stakeholder feedback in staging.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Drop us a note. We reply within a business day.</p>
+      <ContactForm />
+    </section>
+
+    <footer class="footer">© {new Date().getFullYear()} Acme. Powered by Caddi.</footer>
+  </main>
+</Layout>

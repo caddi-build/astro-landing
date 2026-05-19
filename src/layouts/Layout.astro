@@ -1,0 +1,46 @@
+---
+// The shell layout. Wraps every page with <html>/<head>/<body>, brings in
+// global styles, and conditionally injects the Caddi Pinpoints widget in
+// non-production modes. Caddi's scaffolder fills the project + workspace
+// ids at deploy time via the PUBLIC_CADDI_* env vars.
+
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Acme — built with Caddi',
+  description = 'An Astro landing shipped with Caddi.',
+} = Astro.props;
+
+const caddiProject = import.meta.env.PUBLIC_CADDI_PROJECT;
+const caddiWorkspace = import.meta.env.PUBLIC_CADDI_WORKSPACE;
+const showPinpoints = import.meta.env.MODE !== 'production' && caddiProject && caddiWorkspace;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    {
+      showPinpoints && (
+        <script
+          src="https://caddi.build/embed/pinpoints.js"
+          data-project={caddiProject}
+          data-workspace={caddiWorkspace}
+          defer
+        />
+      )
+    }
+  </body>
+</html>
